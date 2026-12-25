@@ -1,0 +1,64 @@
+export class Player {
+  constructor(config, index) {
+    this.id = index;
+    this.name = config.name;
+    this.color = config.color;
+    this.keys = { left: config.left, right: config.right };
+    this.kind = config.kind;
+    this.bot = config.kind === 'bot';
+    // Bot character traits, each 0..1: low aggression avoids others / high cuts
+    // them off; unpredictability 0 = wavy random curves / 1 = straight & steady;
+    // creativity draws shapes; powerups chases every power-up.
+    this.personality = config.personality || { aggression: 0.5, unpredictability: 0.5, creativity: 0.3, powerups: 0.5 };
+    this.enabled = config.enabled;
+    this.alive = true;
+    this.score = 0;
+    this.x = 0;
+    this.y = 0;
+    this.angle = 0;
+    this.baseSpeed = 140;
+    this.baseRadius = 4.5; // ~9px wide trail at the 1024 world scale, like the original
+    this.baseTurn = 3.4; // keeps turning radius constant with the higher speed
+    this.leftPressed = false;
+    this.rightPressed = false;
+    this.switchImmuneUntil = 0;
+    this.trailVisualColor = this.color;
+    this.trailIdentity = this.id;
+    this.status = {};
+    this.resetTick = 0; // bumped on every spawn — lets bots freshen per-round state
+  }
+
+  reset(x, y, angle) {
+    this.x = x;
+    this.y = y;
+    this.angle = angle;
+    this.alive = true;
+    this.leftPressed = false;
+    this.rightPressed = false;
+    this.switchImmuneUntil = 0;
+    this.status = {};
+    this.resetTick++;
+  }
+
+  speed() {
+    let speed = this.baseSpeed;
+    if (this.has('speedMult')) speed *= 2;
+    if (this.has('slowMult')) speed *= .5;
+    return speed;
+  }
+  thickness() {
+    let thickness = this.baseRadius * 2;
+    if (this.has('thicknessMult')) thickness *= 2;
+    if (this.has('slim')) thickness *= .5;
+    return thickness;
+  }
+  turnRate() {
+    let rate = this.baseTurn;
+    // Fast power-up: sharper cornering so the doubled speed keeps a manageable turn.
+    if (this.has('speedMult')) rate *= 1.2;
+    return rate;
+  }
+  has(name) {
+    return (this.status[name] || 0) > 0;
+  }
+}

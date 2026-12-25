@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curve Fieber</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="lobby" class="screen">
+      <header class="logo"><span>CURVE</span> <strong>FIEBER</strong></header>
+      <div class="lobby-panel">
+        <h2>PLAYERS</h2>
+        <div id="player-list"></div>
+        <div class="section-head">
+          <h2>POWER-UPS</h2>
+          <div id="power-presets">
+            <button class="preset-button" data-preset="all">All</button>
+            <button class="preset-button" data-preset="none">None</button>
+            <button class="preset-button" data-preset="only-new">Only New</button>
+          </div>
+        </div>
+        <div id="power-toggle-list" class="power-grid"></div>
+        <button id="play-button" class="primary-button">PLAY</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <div class="main-stage">
+        <canvas id="game-canvas" width="2048" height="2048"></canvas>
+        <div id="round-message" class="round-message"></div>
+      </div>
+      <aside id="scoreboard">
+        <div class="goal-label">goal</div>
+        <div id="goal-score" class="goal-score">50</div>
+        <div id="point-difference" class="point-difference">2 points diff</div>
+        <div id="score-list"></div>
+        <div class="game-options">
+          <button id="music-toggle" class="game-option">Music: <b>off</b></button>
+          <button id="sound-toggle" class="game-option">Sound: <b>on</b></button>
+        </div>
+        <div id="continue-hint" class="continue-hint hidden">Space to<br>continue</div>
+      </aside>
+    </section>
+  </main>
+  <script type="module">
+    window.addEventListener('DOMContentLoaded', async () => { 
+      const version = Date.now(); // Force fresh load on every page refresh
+      await import('./game.js?v=' + version); 
+    });
+  </script>
+</body>
+</html>
